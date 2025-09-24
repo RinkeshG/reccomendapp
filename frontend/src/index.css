@@ -81,6 +81,17 @@ code {
     @apply border-border;
     }
   body {
-    @apply bg-background text-foreground;
+    @apply text-foreground;
+    background: #0c0b0a !important;
     }
+}
+
+/* Custom overrides for waitlist page */
+html {
+  background: #0c0b0a !important;
+}
+
+.App {
+  background: #0c0b0a !important;
+  min-height: 100vh;
 }
