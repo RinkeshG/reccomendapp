@@ -16,7 +16,7 @@ body {
 
 .waitlist-page {
   min-height: 100vh;
-  background: #0c0b0a;
+  background: #0c0b0a !important;
   position: relative;
   display: flex;
   flex-direction: column;
@@ -24,19 +24,19 @@ body {
   justify-content: center;
   padding: 2rem 1rem;
   
-  /* Warm radial gradient background */
-  background: radial-gradient(ellipse at center, 
+  /* Warm radial gradient background with fallback */
+  background: #0c0b0a radial-gradient(ellipse at center, 
     rgba(255, 159, 106, 0.08) 0%,
     rgba(246, 192, 123, 0.05) 25%,
     rgba(255, 248, 240, 0.02) 50%,
     #0c0b0a 80%
-  );
+  ) !important;
   
-  /* Subtle grain texture */
+  /* Subtle grain texture overlay */
   background-image: 
     radial-gradient(circle at 25% 25%, rgba(255, 159, 106, 0.1) 0%, transparent 25%),
     radial-gradient(circle at 75% 75%, rgba(246, 192, 123, 0.08) 0%, transparent 25%),
-    url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E") !important;
 }
 
 /* Logo */
