@@ -9,13 +9,18 @@
 :root {
   --bg-white: #ffffff;
   --bg-light: #fafbfc;
+  --bg-card: #ffffff;
   --text-dark: #1a1a1a;
   --text-medium: #4a5568;
   --text-light: #718096;
   --border-light: #e2e8f0;
+  --border-card: #f1f5f9;
   --blue-primary: #3182ce;
   --blue-hover: #2c5aa0;
   --gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --food-orange: #ff6b35;
+  --food-green: #4ade80;
+  --food-yellow: #fbbf24;
 }
 
 body {
@@ -87,7 +92,7 @@ html {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 4rem;
-  align-items: center;
+  align-items: start;
   margin-bottom: 4rem;
 }
 
@@ -196,74 +201,42 @@ html {
   margin: 0;
 }
 
-/* Right Content - Phone */
+/* Right Content - Food Recommendations */
 .right-content {
   display: flex;
   justify-content: center;
-  align-items: center;
+  align-items: flex-start;
 }
 
-.phone-container {
-  position: relative;
-  transform: rotate(-5deg);
-}
-
-.phone-frame {
-  width: 280px;
-  height: 580px;
-  background: linear-gradient(145deg, #000000 0%, #1a1a1a 100%);
-  border-radius: 35px;
-  padding: 12px;
-  box-shadow: 
-    0 25px 60px rgba(0, 0, 0, 0.3),
-    0 0 0 1px rgba(255, 255, 255, 0.1);
-  position: relative;
-}
-
-.phone-notch {
-  position: absolute;
-  top: 12px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 120px;
-  height: 25px;
-  background: #000;
-  border-radius: 12px;
-  z-index: 10;
-}
-
-.phone-screen {
+.recommendations-container {
   width: 100%;
-  height: 100%;
-  background: #ffffff;
-  border-radius: 23px;
-  overflow: hidden;
-  position: relative;
+  max-width: 400px;
+  background: var(--bg-light);
+  border-radius: 16px;
+  padding: 1.5rem;
+  border: 1px solid var(--border-card);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
 }
 
-/* App Interface */
-.app-interface {
-  padding: 2.5rem 1.5rem 1.5rem;
-  height: 100%;
-  background: #ffffff;
-}
-
-.app-header {
+.rec-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 2rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border-light);
 }
 
-.app-logo {
+.rec-logo {
   display: flex;
   align-items: center;
   gap: 0.5rem;
   font-weight: 700;
+  font-size: 0.95rem;
   color: var(--text-dark);
 }
 
-.app-logo-circle {
+.rec-logo-circle {
   width: 24px;
   height: 24px;
   background: var(--text-dark);
@@ -276,59 +249,102 @@ html {
   font-size: 0.7rem;
 }
 
-.profile-icon {
-  color: var(--text-light);
+.location-badge {
+  font-size: 0.8rem;
+  color: var(--text-medium);
+  background: white;
+  padding: 0.25rem 0.75rem;
+  border-radius: 12px;
+  border: 1px solid var(--border-light);
 }
 
-/* Recommendation Cards */
-.rec-card {
+/* Food Cards */
+.food-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.food-card {
   background: white;
-  border: 1px solid var(--border-light);
   border-radius: 12px;
   padding: 1.25rem;
-  margin-bottom: 1rem;
+  border: 1px solid var(--border-light);
   transition: all 0.2s ease;
 }
 
-.travel-card {
-  border-color: #fed7d7;
-  background: #fffaf0;
+.food-card.featured {
+  border-color: var(--food-orange);
+  background: linear-gradient(135deg, rgba(255, 107, 53, 0.05) 0%, rgba(255, 107, 53, 0.02) 100%);
 }
 
-.movies-card {
-  border-color: #e2e8f0;
-  background: #f7fafc;
-}
-
-.partial-card {
+.food-card.partial {
   opacity: 0.6;
-  margin-bottom: 0;
-  border-color: #e2e8f0;
+  border-style: dashed;
+  border-color: var(--border-light);
 }
 
 .card-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
   margin-bottom: 0.75rem;
+}
+
+.card-emoji {
+  font-size: 1rem;
 }
 
 .card-category {
   font-size: 0.75rem;
   font-weight: 600;
-  color: var(--text-light);
+  color: var(--text-medium);
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
 
 .card-title {
   font-weight: 600;
-  font-size: 0.9rem;
+  font-size: 0.95rem;
   color: var(--text-dark);
   line-height: 1.4;
   margin-bottom: 0.5rem;
 }
 
+.card-description {
+  font-size: 0.85rem;
+  color: var(--text-medium);
+  line-height: 1.4;
+  margin-bottom: 0.75rem;
+  font-style: italic;
+}
+
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
 .card-author {
   font-size: 0.75rem;
   color: var(--text-light);
+  font-weight: 500;
+}
+
+.card-tags {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.tag {
+  font-size: 0.7rem;
+  background: var(--border-card);
+  color: var(--text-medium);
+  padding: 0.25rem 0.5rem;
+  border-radius: 6px;
+  font-weight: 500;
 }
 
 /* Bottom Section */
@@ -433,9 +449,8 @@ html {
     order: 1;
   }
 
-  .phone-frame {
-    width: 240px;
-    height: 500px;
+  .recommendations-container {
+    max-width: 100%;
   }
 
   .form-row {
@@ -461,6 +476,15 @@ html {
   .footer-right {
     justify-content: center;
   }
+
+  .card-footer {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .card-tags {
+    justify-content: center;
+  }
 }
 
 @media (max-width: 480px) {
@@ -476,12 +500,11 @@ html {
     font-size: 2rem;
   }
 
-  .phone-frame {
-    width: 200px;
-    height: 420px;
+  .recommendations-container {
+    padding: 1rem;
   }
 
-  .app-interface {
-    padding: 2rem 1rem 1rem;
+  .food-card {
+    padding: 1rem;
   }
 }
