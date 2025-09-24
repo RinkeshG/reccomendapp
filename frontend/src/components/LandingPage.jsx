@@ -28,7 +28,7 @@ const LandingPage = () => {
         RECOMMEND
       </div>
 
-      {/* Main Content */}
+      {/* Main Container */}
       <div className="main-container">
         {/* Centered Content */}
         <div className="centered-content">
@@ -87,6 +87,7 @@ const LandingPage = () => {
                 <div className="control green"></div>
               </div>
               <div className="address-bar">recommend.app</div>
+              <div className="browser-spacer"></div>
             </div>
             
             <div className="browser-content">
@@ -164,6 +165,16 @@ const LandingPage = () => {
               <div className="feature-text">
                 <h4>Curated for your palate</h4>
                 <p>Follow foodies whose taste you trust. Build your own public food guide that actually matters.</p>
+              </div>
+            </div>
+            
+            <div className="feature-card">
+              <div className="feature-icon-container">
+                <Zap className="feature-icon" size={24} />
+              </div>
+              <div className="feature-text">
+                <h4>Less scroll, more taste</h4>
+                <p>Short, honest food reviews you can act on immediately. No endless feeds of food porn.</p>
               </div>
             </div>
           </div>
